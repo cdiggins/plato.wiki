@@ -2,8 +2,8 @@
 
 Plato provides a number of types in the standard library for working with Units. These types are defined here:
 [math.types.plato.cs](https://github.com/cdiggins/plato/blob/main/PlatoStandardLibrary/math.types.plato.cs). 
-Any class that is provided a [Measure] attribute is given a number of auto-generated functions. 
-Here is an example of the "Angle" measure class.
+Any class that is provided a `[Measure]` attribute is given a number of auto-generated functions. 
+Here is an example of the `Angle` class.
 
 ```csharp
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -46,3 +46,4 @@ public static bool operator >=(Angle a, Angle b) => a.Radians >= b.Radians;
 public int CompareTo(Angle other) => this < other ? -1 : this > other ? 1 : 0;
 }
 ```
+
