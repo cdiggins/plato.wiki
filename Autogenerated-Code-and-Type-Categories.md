@@ -49,25 +49,47 @@ Any functions in an operations class that has the form `ToSomething(SomeType val
 
 Any functions in an operations class that have one the names `Multiply`, `Divide`, `Add`, `Subtract`, `Modulo`, `And`, `Or`, or `Not` will have an operator function generated for it.
 
-A function with no arguments is turned into a static property on the return type of the class. For example:
-
-```csharp
-[Operations]
-class Constants 
-{ 
-   Velocity Light() => 299792458;
-}
-
-void Test() 
-{
-
-}
-
-```
-
-
+A function with no arguments is turned into a static property on the return type of the class. For example: `Velocity Light() => 299792458;` makes a static property `Light` available on the type `Velocity`.
 
 ## VectorizedOperation Types
 
 VectorizedOperation types have the same code generated as Operations types, and in addition any function that is declared with one or more `double` parameters, has similar versions generated for each Vector type (e.g. `Float2`, `Double3`, etc.).
+
+# Example 
+
+```csharp
+[Measure]
+class Volume
+{
+   double MetersCubed;
+}
+
+[Operations]
+class UnitOperations
+{ 
+    Velocity Light() => 299792458;
+    Length Feet(double value) => value / Constants.FeetPerMeter;
+    Length Miles(double value) => Feet(value * Constants.FeetPerMile);
+    Time Hours(double value) => value * 60 * 60;
+    Length Multiply(Velocity Velocity, Time time) => Velocity.MetersPerSecond * time.Seconds;
+}
+
+void Test() 
+{
+    Velocity c = Velocity.Light;            
+    double value = c;
+    Console.WriteLine($"Speed of light {value} {Velocity.Units}")
+
+    Length length = c * 1.Hours();
+    Console.WriteLine($"{length.Miles:n0} mph");
+}
+```
+
+Produces as output: 
+
+```
+Speed of light 299792458 MetersPerSecond
+670,616,629 mph
+```
+
  
