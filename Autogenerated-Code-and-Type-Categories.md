@@ -59,9 +59,9 @@ VectorizedOperation types have the same code generated as Operations types, and 
 
 ```csharp
 [Measure]
-class Volume
+class Velocity
 {
-   double MetersCubed;
+    double MetersPerSecond;
 }
 
 [Operations]
