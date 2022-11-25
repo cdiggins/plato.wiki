@@ -27,3 +27,7 @@ An extension method is available to be called on an object as if it were defined
         double ToArcSeconds(Angle a) => ToArcMinutes(a) * 60;
    }
 ```
+
+# Visibility Specifiers
+
+Plato doesn't have any visibility specifiers, all fields and functions are public.
