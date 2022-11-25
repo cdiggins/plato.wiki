@@ -19,7 +19,7 @@ have a number of functions automatically provided:
 * implicit casting operator to and from a value tuple containing the same types as the fields
 * if a type contains only one field, then an implicit cast to/from the type of that field is created
 
-## Generated Code for Measure Type
+## Measure Type
 
 A measure type will have the following functions auto-generated. 
 
@@ -27,7 +27,9 @@ A measure type will have the following functions auto-generated.
 * Operators for multiplication, division, and modulo with doubles
 * A measure cannot be multiplied or divided by itself, as it would change the units  
 * `CompareTo` function and declaration and implementation of 
-* Comparison types
+* Comparison functions
+
+For more information see: [[Units of Measure|Units-of-Measure]].
 
 ## Generated Code for Number Types
 
