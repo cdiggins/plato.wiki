@@ -11,7 +11,8 @@ In Plato there are three kinds of types: classes, interfaces, and enums. Classes
 
 # Generated Code
 
-All classes will have the following functions generated automatically:
+Similar to records in C# 9.0 and later, all Plato classes with fields
+have a number of functions automatically provided:
 
 * `ToString`, `GetHashCode`, `Equals`, `NotEquals`, `==`, `!=`
 * A `WithX` function for each field 
