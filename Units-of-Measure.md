@@ -46,26 +46,3 @@ public partial struct Angle
     public int CompareTo(Angle other) => this < other ? -1 : this > other ? 1 : 0;
 }
 ```
-
-```csharp
-[Test]
-    public static void AngleDemo()
-    {
-        var angle = 1.Turns() / 4;
-        Console.WriteLine($"{angle}");
-
-        var degrees = angle.Degrees;
-        Console.WriteLine($"Angle is {degrees:n2} degrees");
-
-        var sin = angle.Sin();
-        Console.WriteLine($"Sin(angle) = {sin}");
-    }
-```
-
-The output is:
-
-```
-{ "Radians" : 1.5707963267948966 }
-Angle is 90.00 degrees
-Sin(angle) = 1
-```
