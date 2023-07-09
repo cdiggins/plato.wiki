@@ -1,6 +1,6 @@
-In Plato a `concept` is a set of fields and functions that a type can implement. It like a `trait` or `interface` in other languages.  
+In Plato a `concept` is a set of fields and functions that a type can implement. It like a `trait` or `interface` in other languages. Any operation defined for a concept is available to all types that implement the concept.  
 
-The following concepts are defined in the standard library. 
+The following concepts are predefined. 
 
 * `Interval` 
     * Implements `Vector`
