@@ -11,23 +11,14 @@ In Plato all methods that are inferred to be static are automatically made into 
 An extension method is available to be called on an object as if it were defined on the class itself. 
 
 ```
-    [Operations]
-    class UnitOperations
+    library UnitOperations
     {
-        Angle Radians(double d) => d;
-        Angle Turns(double d) => d * 2 * Math.PI;
-        Angle Degrees(double d) => Turns(d / 360.0);
-        Angle Grads(double d) => Turns(d / 400.0);
-        Angle ArcMinutes(double d) => Degrees(d / 60);
-        Angle ArcSeconds(double d) => ArcMinutes(d / 60);
-        double ToTurns(Angle a) => a * 2 * Math.PI;
-        double ToDegrees(Angle a) => ToTurns(a) * 360;
-        double ToGrads(Angle a) => ToTurns(a) * 400;
-        double ToArcMinutes(Angle a) => ToDegrees(a) * 60;
-        double ToArcSeconds(Angle a) => ToArcMinutes(a) * 60;
+        Radians(x: Numbers): Angle => x;
+        Turns(x: Number): Angle => x * 2 * 3.14159265635897;
+        Degrees(x: Number) => Turns(x / 360.0);
+        Grads(x: Number) => Turns(d / 400.0);
+        Turns(a: Angle): Number => a * 2 * Math.PI;
+        Degrees(a: Angle): Number => a.Turns * 360;
+        Grads(a: Angle): Number => a.Turns * 400;
    }
 ```
-
-# Visibility Specifiers
-
-Plato doesn't have any visibility specifiers, all fields and functions are public.
